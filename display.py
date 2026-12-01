@@ -39,7 +39,9 @@ class GameView(arcade.View):
 
         self.right_null_coord_found = False
 
-        self.background_color = arcade.color.BLUEBERRY
+        self.background_color = (95, 158, 219)
+
+        self.ui_font = arcade.load_font("maven-pro.medium.ttf")
 
         self.manager = arcade.gui.UIManager()
 
@@ -65,16 +67,28 @@ class GameView(arcade.View):
                     self.input_field = limited_input.LimitedUIInputText(
                         width=40,
                         height=40,
+                        caret_color = arcade.color.BLACK,
+                        font_size=18,
+                        font_name= self.ui_font,
                         text="0",
-                        text_color=arcade.color.BLACK
+                        text_color=arcade.color.BLACK,
+                        style={"normal": arcade.gui.UIInputText.UIStyle(bg=(240,240,240), border=(240,240,240), border_width = 3),
+                                "hover": arcade.gui.UIInputText.UIStyle(bg=(220,220,220), border=(220,220,220), border_width = 3),
+                                "press": arcade.gui.UIInputText.UIStyle(bg=(200,200,200), border=(200,200,200), border_width=3)}
                     )
                     self.left_eye_grid.add(self.input_field, column=col, row=rw)
                 if(self.right_null_coord_found == False):
                     self.input_field = limited_input.LimitedUIInputText(
                         width=40,
                         height=40,
+                        caret_color=arcade.color.BLACK,
+                        font_size=18,
+                        font_name= self.ui_font,
                         text="0",
-                        text_color=arcade.color.BLACK
+                        text_color=arcade.color.BLACK,
+                        style={"normal": arcade.gui.UIInputText.UIStyle(bg=(240,240,240), border=(240,240,240), border_width = 3),
+                               "hover": arcade.gui.UIInputText.UIStyle(bg=(220,220,220), border=(220,220,220), border_width = 3),
+                               "press": arcade.gui.UIInputText.UIStyle(bg=(200,200,200), border=(200,200,200), border_width=3)}
                     )
                     self.right_eye_grid.add(self.input_field, column=col, row=rw)
                 #reset back to false
@@ -99,17 +113,20 @@ class GameView(arcade.View):
 
         #hbox for eye title
         self.h_box1 = arcade.gui.UIBoxLayout(space_between=20, vertical=False)
-        self.textbox = arcade.gui.UITextArea(text=f"Left Eye", text_color=arcade.color.BLACK, width=300, font_size=15)
-        self.textbox2 = arcade.gui.UITextArea(text=f"Right Eye", x= 700, text_color=arcade.color.BLACK, width=300, font_size=15)
+        self.textbox = arcade.gui.UITextArea(text=f"Left Eye", text_color=arcade.color.BLACK, width=300, font_name = self.ui_font, font_size=20)
+        self.textbox2 = arcade.gui.UITextArea(text=f"Right Eye", x= 700, text_color=arcade.color.BLACK, width=300, font_name= self.ui_font, font_size=20)
         
-        self.anchor.add(self.textbox, anchor_y= "top", align_y=-25, align_x= -170)
-        self.anchor.add(self.textbox2, anchor_y = "top", align_y= -25, align_x = 370)
+        self.anchor.add(self.textbox, anchor_y= "top", align_y=-15, align_x= -170)
+        self.anchor.add(self.textbox2, anchor_y = "top", align_y= -15, align_x = 370)
 
         #hbox for buttons
         self.h_box2 = arcade.gui.UIBoxLayout(space_between=20, vertical=False)
         self.anchor.add(self.h_box2, anchor_x="center_x", anchor_y="bottom", align_y=5)
-        
-        self.convert_button = arcade.gui.UIFlatButton(text="Convert to List", height= 30, width=150)
+        self.convert_button = arcade.gui.UIFlatButton(text="Convert to List", height= 40, width=190,
+        style={"normal": arcade.gui.UIFlatButton.UIStyle(font_name = self.ui_font, font_size=22, bg=(27, 61, 94)), 
+               "hover": arcade.gui.UIFlatButton.UIStyle(font_name = self.ui_font, font_size=22, bg=(21, 46, 71)),
+               "press": arcade.gui.UIFlatButton.UIStyle(font_name = self.ui_font, font_size=22, bg=(17, 37, 56))}                                           
+        )
         self.h_box2.add(self.convert_button)
 
         @self.convert_button.event("on_click")
