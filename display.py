@@ -1,6 +1,7 @@
 import arcade
 import arcade.gui
 import constants as c
+import limited_input
 from arcade.gui.events import (
     UIEvent,
     UIKeyEvent,
@@ -61,20 +62,20 @@ class GameView(arcade.View):
                             self.right_null_coord_found = True
                 #if it is not a null coordinate, add an input textbox to the grid layout at cuur coord
                 if(self.left_null_coord_found == False):
-                    self.input_field = arcade.gui.UIInputText(
-                                        width=40,
-                                        height=40,
-                                        text="0",
-                                        text_color=arcade.color.BLACK
-                                    ).with_background(color=arcade.types.Color.from_hex_string(c.GRAPH_CLRS[3]))
+                    self.input_field = limited_input.LimitedUIInputText(
+                        width=40,
+                        height=40,
+                        text="0",
+                        text_color=arcade.color.BLACK
+                    )
                     self.left_eye_grid.add(self.input_field, column=col, row=rw)
                 if(self.right_null_coord_found == False):
-                    self.input_field = arcade.gui.UIInputText(
-                                        width=40,
-                                        height=40,
-                                        text="0",
-                                        text_color=arcade.color.BLACK
-                                    ).with_background(color=arcade.types.Color.from_hex_string(c.GRAPH_CLRS[3]))
+                    self.input_field = limited_input.LimitedUIInputText(
+                        width=40,
+                        height=40,
+                        text="0",
+                        text_color=arcade.color.BLACK
+                    )
                     self.right_eye_grid.add(self.input_field, column=col, row=rw)
                 #reset back to false
                 self.right_null_coord_found = False
@@ -98,9 +99,11 @@ class GameView(arcade.View):
 
         #hbox for eye title
         self.h_box1 = arcade.gui.UIBoxLayout(space_between=20, vertical=False)
-        self.textbox = arcade.gui.UITextArea(text=f"Left Eye", text_color=arcade.color.BLACK, width=100, font_size=15)
-        self.anchor.add(self.h_box1, anchor_x = "center_x", anchor_y= "top", align_y=-25)
-        self.h_box1.add(self.textbox)
+        self.textbox = arcade.gui.UITextArea(text=f"Left Eye", text_color=arcade.color.BLACK, width=300, font_size=15)
+        self.textbox2 = arcade.gui.UITextArea(text=f"Right Eye", x= 700, text_color=arcade.color.BLACK, width=300, font_size=15)
+        
+        self.anchor.add(self.textbox, anchor_y= "top", align_y=-25, align_x= -170)
+        self.anchor.add(self.textbox2, anchor_y = "top", align_y= -25, align_x = 370)
 
         #hbox for buttons
         self.h_box2 = arcade.gui.UIBoxLayout(space_between=20, vertical=False)
@@ -111,7 +114,11 @@ class GameView(arcade.View):
 
         @self.convert_button.event("on_click")
         def _(event):
-            convert_to_list(self)
+            try:
+                convert_to_list(self)
+                print("Converting Successful")
+            except:
+                print("Error Converting to List")
 
         self.manager.enable()
 
